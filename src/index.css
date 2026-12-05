@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 font-sans antialiased;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  background-image: radial-gradient(ellipse at top, rgba(20, 80, 64, 0.55), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(76, 29, 149, 0.25), transparent 55%);
+  background-attachment: fixed;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-display text-lg font-bold
+      transition active:scale-95 disabled:opacity-40 disabled:active:scale-100 select-none min-h-[48px];
+  }
+  .btn-primary {
+    @apply btn bg-amber-400 text-slate-900 shadow-lg shadow-amber-500/20 hover:bg-amber-300;
+  }
+  .btn-green {
+    @apply btn bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400;
+  }
+  .btn-red {
+    @apply btn bg-rose-500 text-white shadow-lg shadow-rose-500/30 hover:bg-rose-400;
+  }
+  .btn-ghost {
+    @apply btn bg-white/10 text-slate-100 hover:bg-white/15;
+  }
+  .card-panel {
+    @apply rounded-3xl bg-slate-900/70 ring-1 ring-white/10 backdrop-blur;
+  }
+  .input {
+    @apply w-full rounded-2xl bg-slate-800/80 px-4 py-3 text-lg ring-1 ring-white/10 outline-none
+      focus:ring-2 focus:ring-amber-400 placeholder:text-slate-500;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
