@@ -27,6 +27,8 @@ export default function ActionBar({
   const iThrew = t?.seatId === me.seatId
   // Only the player right after a throw may check it, and only before they pass/throw.
   const canCheck = myTurn && state.canCheck && !!t && !iThrew
+  // Everyone else passed on my throw → turn came back to me: throw more of the same rank, or pass to end the round.
+  const backToMe = myTurn && state.requiredRank != null && iThrew
 
   const run = async (method: string, ...args: unknown[]) => {
     setBusy(true)
@@ -70,7 +72,13 @@ export default function ActionBar({
         <div className="flex items-center justify-between text-xs">
           <span className="whitespace-nowrap font-display text-base font-bold text-amber-300">Teri baari hai bhai!</span>
           <span className="text-slate-300">
-            {openRound ? 'Naya round, rank bol' : <>Ab {rankLabel(state.requiredRank!)} chal raha hai</>}{' '}
+            {openRound ? (
+              'Naya round, rank bol'
+            ) : backToMe ? (
+              <>Sabne pass kiya! Aur {rankLabel(state.requiredRank!)} phenko ya pass</>
+            ) : (
+              <>Ab {rankLabel(state.requiredRank!)} chal raha hai</>
+            )}{' '}
             {state.turnEndsAt && <>· <SecondsLeft endsAt={state.turnEndsAt} /></>}
           </span>
         </div>
@@ -126,7 +134,13 @@ export default function ActionBar({
               label="🃏 Phenko"
               sub={selected.length === 0 ? 'cards chuno 👇' : `${selected.length} × ${rankLabel(claimRank!)}`}
             />
-            <TurnButton className="btn-ghost" disabled={busy} onClick={() => run('Pass')} label="✋ Pass" sub="skip karo" />
+            <TurnButton
+              className="btn-ghost"
+              disabled={busy}
+              onClick={() => run('Pass')}
+              label="✋ Pass"
+              sub={backToMe ? 'pile hatao, naya round' : 'skip karo'}
+            />
           </motion.div>
         )}
       </div>
@@ -145,7 +159,13 @@ export default function ActionBar({
     body = (
       <Status>
         <b className="text-white">{name(state.currentSeatId)}</b>&nbsp;ki baari…&nbsp;
-        {state.requiredRank == null ? '(naya round)' : state.canCheck ? '(check / pass / phenko)' : `(${rankLabel(state.requiredRank)})`}{' '}
+        {state.requiredRank == null
+          ? '(naya round)'
+          : state.canCheck
+            ? '(check / pass / phenko)'
+            : t?.seatId === state.currentSeatId
+              ? `(sabne pass kiya, aur ${rankLabel(state.requiredRank)} ya pass)`
+              : `(${rankLabel(state.requiredRank)})`}{' '}
         {state.turnEndsAt && <SecondsLeft endsAt={state.turnEndsAt} />}
       </Status>
     )

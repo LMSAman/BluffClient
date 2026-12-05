@@ -74,7 +74,7 @@ export default function Home() {
         <ul className="mt-3 list-disc space-y-1 pl-5">
           <li>Round shuru karne wala koi bhi rank bolke 1 ya zyada cards ulte phenkta hai. Sach ya jhooth, teri marzi 😏</li>
           <li>Sab baari baari khelte hain. Teri baari pe 3 option: pichle wale ko Check karo, usi rank ke naam pe phenko, ya Pass karo. Baaki sab wait karte hain.</li>
-          <li>Sab pass kar dein to pile hata diya jaata hai, aur jisne aakhri baar phenka tha wo naya round shuru karega.</li>
+          <li>Sab pass kar dein to baari wapas aakhri phenkne wale ke paas aati hai: wo chahe to usi rank ke aur cards phenke (round chalta rahega), ya pass kare, tab pile hata diya jaata hai aur wahi naya round shuru karta hai.</li>
           <li>Pichle throw ko koi bhi apni baari pe Check kar sakta hai, chahe beech wale pass kar chuke hon. Mauka tab tak hai jab tak koi upar se phenk na de ya baari ghoom ke phenkne wale tak na aa jaaye. Jhooth pakda gaya to phenkne wala pile uthata hai aur pakadne wale ki baari; sach tha to check karne wala pile uthata hai aur phenkne wale ki baari.</li>
           <li>Koi apna aakhri card phenke to sabki screen pe 🚨 LAST CARD alert aata hai. Check karna hai to abhi karo!</li>
           <li>Jiske cards pehle khatam, wo jeeta! 🏆 Room banate waqt chuno kitne winners tak khelna hai: sirf 1st, Top 2, Top 3… ya "Last tak" (jab tak ek hi player na bache, wo haara).</li>
